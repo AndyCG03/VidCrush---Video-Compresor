@@ -1,246 +1,92 @@
-# 🎬 VIDCRUSH PRO - Compresor de Video Profesional
-
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0--PRO-blue.svg" alt="Version 3.0 PRO">
-  <img src="https://img.shields.io/badge/plataforma-Git%20Bash%20(Windows)%20%7C%20Linux%20%7C%20MacOS-lightgrey.svg" alt="Plataforma">
-  <img src="https://img.shields.io/badge/ffmpeg-obligatorio-green.svg" alt="FFmpeg">
-  <img src="https://img.shields.io/badge/modo-CARPETA%20MÁGICA-brightgreen.svg" alt="Modo Carpeta Mágica">
+  <img src="https://raw.githubusercontent.com/AndyCG03/andy_clemente_portfolio/main/public/projects/card-vidcrush.webp" alt="VidCrush Pro" width="100%">
 </p>
 
-  <b>VIDCRUSH PRO</b> comprime videos y crea GIFs optimizados usando FFmpeg.<br/>
+<h1 align="center">VidCrush Pro</h1>
 
-</p>
+<p align="center">Compresor de video y creador de GIF para la terminal</p>
 
----
+VidCrush Pro es un script de Bash que usa FFmpeg para comprimir videos y crear GIF optimizados. Procesa un archivo o una carpeta completa, y los videos no salen de tu equipo.
 
-## ⚠️ REQUISITO #1: GIT BASH (Windows)
+## Requisitos
 
-**VIDCRUSH está escrito en Bash**. Windows NO entiende Bash por sí mismo.
+- **Bash.** En Windows usa [Git Bash](https://git-scm.com/downloads); el script no funciona en CMD ni en PowerShell.
+- **FFmpeg.**
+  - Windows: descárgalo de [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) y agrega la carpeta `bin` al PATH.
+  - Linux: `sudo apt install ffmpeg`
+  - macOS: `brew install ffmpeg`
 
-### ✅ Descargar Git Bash
-1. Ve a: **https://git-scm.com/downloads**
-2. Descarga e instala (opciones por defecto)
-3. Busca **"Git Bash"** en el menú inicio
-
-### ✅ Ejecutar VIDCRUSH PRO
-```bash
-# Abre Git Bash, NO CMD, NO PowerShell
-cd /c/Users/tu_usuario/Desktop/
-bash vidcrush_pro.sh
-```
-
-**❌ CMD/PowerShell:** Error de sintaxis  
-**✅ Git Bash:** Funciona perfecto
-
----
-
-## 📦 REQUISITO #2: FFMPEG
-
-**Windows (Git Bash):**
-1. Descarga de: https://www.gyan.dev/ffmpeg/builds/ (archivo .zip)
-2. Extrae en `C:\ffmpeg\bin\ffmpeg.exe`
-3. Agrega `C:\ffmpeg\bin` a tu PATH (Variables de entorno)
-4. Verifica en Git Bash: `ffmpeg -version`
-
-**Linux:** `sudo apt install ffmpeg`  
-**MacOS:** `brew install ffmpeg`
-
----
-
-## 🚀 NUEVO: MODO CARPETA MÁGICA ✨
-
-**La forma más rápida de procesar videos. Arrastra y listo.**
-
-```bash
-# 1. Abre Git Bash
-# 2. Ejecuta VIDCRUSH PRO
-bash vidcrush_pro.sh
-
-# 3. Opción 1 → "PROCESAR CARPETA COMPLETA"
-# 4. Arrastra tu carpeta con videos a la terminal
-# 5. Elige: Comprimir, GIF o Ambos
-# 6. ¡LISTO! 🍿
-```
-
-**VIDCRUSH PRO crea automáticamente dentro de TU carpeta:**
-```
-📂 TU CARPETA (con tus videos)
-├── 📁 VIDEOS_COMPRIMIDOS/     # Todos los videos procesados
-└── 📁 LOGS_VIDCRUSH/          # Historial de compresiones
-```
-
----
-
-## 🎯 MENÚ PRINCIPAL
+Si no quieres instalar FFmpeg en Windows, pon la carpeta `ffmpeg` junto al script:
 
 ```
-╔══════════════════════════════════════════════════════════╗
-║              🎬  VIDCRUSH PRO 3.0                       ║
-║              Compresor de Video Profesional             ║
-╚══════════════════════════════════════════════════════════╝
-
-  ✨ MODO CARPETA MÁGICA — Arrastra tu carpeta y procesamos TODO
-
-  1)  📁  PROCESAR CARPETA COMPLETA (recomendado)
-  2)  🎬  Comprimir un solo video
-  3)  🎞️  Convertir a GIF
-  4)  🔄  Ambos formatos
-  5)  ⚙️   Configuración avanzada
-  6)  📊  Estadísticas
-  7)  📋  Ver logs
-  8)  ℹ️   Ayuda
-  9)  🚪  Salir
+tu-carpeta/
+├── vidcrush_pro.sh
+└── ffmpeg/
+    └── bin/
+        ├── ffmpeg.exe
+        └── ffprobe.exe
 ```
 
----
+## Uso
 
-## ⚙️ CONFIGURACIÓN POR DEFECTO
+| Modo | Comando | Resultado |
+|---|---|---|
+| Interactivo | `bash vidcrush_pro.sh` | Abre el menú |
+| Un video | `bash vidcrush_pro.sh video.mp4` | `video_comprimido.mp4` |
+| Solo GIF | `bash vidcrush_pro.sh video.mp4 gif` | `video.gif` |
+| Ambos | `bash vidcrush_pro.sh video.mp4 ambos` | Video comprimido y GIF |
+
+### Carpeta completa
+
+1. Ejecuta `bash vidcrush_pro.sh` y elige la opción 1.
+2. Arrastra la carpeta a la terminal.
+3. Elige comprimir, crear GIF o ambos.
+
+El script crea dos carpetas dentro de la tuya:
+
+```
+tu-carpeta/
+├── VIDEOS_COMPRIMIDOS/   # Videos y GIF generados
+└── LOGS_VIDCRUSH/        # Historial de cada sesión
+```
+
+## Configuración por defecto
+
+Todo se puede cambiar desde la opción 5 del menú.
 
 | Parámetro | Valor | Función |
-|-----------|-------|---------|
-| **CRF** | 35 | Calidad (menor = mejor, 18-51) |
-| **Ancho máx** | 720p | Escala automática |
-| **FPS** | 24 | Fotogramas por segundo |
-| **Audio** | 64k | Bitrate de audio |
-| **GIF ancho** | 480px | Resolución del GIF |
-| **GIF FPS** | 10 | Fluidez del GIF |
-| **GIF duración** | 30s | Máximo por video |
+|---|---|---|
+| CRF | 35 | Calidad, de 18 a 51 (menor es mejor) |
+| Ancho máximo | 720p | Escala automática |
+| FPS | 24 | Fotogramas por segundo |
+| Audio | 64k | Bitrate de audio |
+| Ancho del GIF | 480 px | Resolución del GIF |
+| FPS del GIF | 10 | Fluidez del GIF |
+| Duración del GIF | 30 s | Máximo por video |
 
-*Todo es configurable en la opción 5*
+### Ajustes recomendados
 
----
+| Objetivo | Configuración |
+|---|---|
+| Máxima compresión | CRF 45, 15 FPS, audio 32k |
+| Mejor calidad | CRF 18, preset `slow` |
+| WhatsApp y redes | CRF 32, 720p |
+| GIF pequeño | 320 px de ancho, 6 FPS |
+| Más velocidad | Preset `ultrafast` |
 
-## 💡 TIPS RÁPIDOS
-
-| Para... | Configuración recomendada |
-|---------|--------------------------|
-| **📦 Máxima compresión** | CRF 45, FPS 15, Audio 32k |
-| **🎨 Mejor calidad** | CRF 18, Preset slow |
-| **📱 WhatsApp/Redes** | CRF 32, 720p |
-| **🐌 GIF pequeño** | Ancho 320px, FPS 6 |
-| **⚡ Más rápido** | Preset ultrafast |
-
----
-
-## 🔥 EJEMPLOS PRÁCTICOS
-
-### 📁 Caso 1: Procesar carpeta completa (MODO MÁGICO)
-```bash
-bash vidcrush_pro.sh
-> Opción 1
-> Arrastras: "C:/Users/tu/Desktop/vacaciones"
-> Opción 1 (comprimir todos)
-> ✅ Todos tus videos comprimidos en /vacaciones/VIDEOS_COMPRIMIDOS
-```
-
-### 🎬 Caso 2: Un solo video
-```bash
-bash vidcrush_pro.sh video.mp4
-# Genera: video_comprimido.mp4 en /VIDEOS_COMPRIMIDOS
-```
-
-### 🎞️ Caso 3: Solo GIF
-```bash
-bash vidcrush_pro.sh video.mp4 gif
-# Genera: video.gif en /VIDEOS_COMPRIMIDOS
-```
-
-### 🔄 Caso 4: Ambos formatos
-```bash
-bash vidcrush_pro.sh video.mp4 ambos
-# Genera: video_comprimido.mp4 + video.gif
-```
-
----
-
-## 📁 ESTRUCTURA COMPLETA
-
-```
-📁 TU CARPETA DE VIDEOS/
-├── 🎬 video1.mp4
-├── 🎬 video2.avi
-├── 🎬 video3.mkv
-│
-├── 📁 VIDEOS_COMPRIMIDOS/     # Creado automáticamente
-│   ├── video1_comprimido.mp4
-│   ├── video2_comprimido.mp4
-│   ├── video3_comprimido.mp4
-│   └── video1.gif
-│
-└── 📁 LOGS_VIDCRUSH/          # Historial completo
-    └── vidcrush_20250212_153045.log
-```
-
----
-
-## ❓ SOLUCIÓN DE PROBLEMAS
+## Solución de problemas
 
 | Problema | Solución |
-|----------|----------|
-| **"No se reconoce el comando"** | ❌ Estás en CMD/PowerShell → ✅ Abre Git Bash |
-| **"ffmpeg no encontrado"** | Instala FFmpeg o usa método portable en la misma carpeta |
-| **"Permiso denegado"** | Usa `bash vidcrush_pro.sh` (no necesitas chmod) |
-| **No encuentra videos** | ¿Los videos están en la carpeta que arrastraste? |
-| **El GIF es muy grande** | Reduce ancho a 320px y FPS a 6 |
-
----
-
-## 🚀 MÉTODO PORTÁTIL (SIN INSTALAR FFMPEG)
-
-**¿No quieres instalar FFmpeg en todo el sistema?**
-
-1. Descarga ffmpeg: https://www.gyan.dev/ffmpeg/builds/
-2. Extrae la carpeta `ffmpeg` en **la misma carpeta que vidcrush_pro.sh**
-3. Estructura:
-   ```
-   📁 Tu carpeta/
-   ├── vidcrush_pro.sh
-   └── 📁 ffmpeg/
-       └── 📁 bin/
-           ├── ffmpeg.exe
-           └── ffprobe.exe
-   ```
-4. ✅ Funciona sin instalar nada
-
----
-
-## 📊 ESTADÍSTICAS
-
-VIDCRUSH PRO te muestra:
-- ✅ Cuántos videos procesaste
-- ✅ Cuánto espacio ahorraste
-- ✅ Tiempo de procesamiento
-- ✅ Logs detallados por sesión
-- ✅ Últimos archivos generados
-
----
-
-## 🎯 RESUMEN: 3 FORMAS DE USARLO
-
-| # | Modo | Comando | ¿Cuándo usarlo? |
-|---|------|---------|-----------------|
-| 1 | **MODO MÁGICO** 🪄 | `bash vidcrush_pro.sh` → Opción 1 | **Tienes una carpeta con muchos videos** |
-| 2 | **Interactivo** ⌨️ | `bash vidcrush_pro.sh` → Opciones 2-4 | Quieres elegir qué hacer |
-| 3 | **Directo** ⚡ | `bash vidcrush_pro.sh video.mp4 [modo]` | Procesamiento rápido desde terminal |
-
----
-
-## 📝 NOTAS IMPORTANTES
-
-✅ **100% local** - Tus archivos nunca salen de tu PC  
-✅ **Sin marcas de agua** - Videos originales, solo comprimidos  
-✅ **Gratuito** - Código abierto  
-✅ **Configurable** - Ajusta calidad, tamaño, FPS, etc.  
-✅ **Logs automáticos** - Siempre sabrás qué pasó  
-
----
-
-**¿Dudas?** Ejecuta el script y elige opción 8 (Ayuda)  
-**¿Mejoras?** Siéntete libre de modificar el script
+|---|---|
+| No se reconoce el comando | Abre Git Bash en lugar de CMD o PowerShell |
+| `ffmpeg` no encontrado | Instálalo o usa la versión portátil junto al script |
+| Permiso denegado | Ejecuta `bash vidcrush_pro.sh` |
+| No encuentra videos | Comprueba que estén en la carpeta que arrastraste |
+| El GIF pesa mucho | Baja a 320 px de ancho y 6 FPS |
 
 ---
 
 <p align="center">
-  <b>🎬 VIDCRUSH PRO 3.0 — Haz que tus videos pesen menos, sin perder calidad</b><br/>
+  <sub>Desarrollado por <a href="https://andyclemente.com"><b>Andy Clemente Gago</b></a><br>
+  <a href="https://andyclemente.com">andyclemente.com</a> · <a href="https://github.com/AndyCG03">GitHub</a> · <a href="https://www.linkedin.com/in/andy-clemente-gago/">LinkedIn</a></sub>
 </p>
-
